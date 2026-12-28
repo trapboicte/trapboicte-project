@@ -1,8 +1,6 @@
-def gioi_thieu_hang_the():
     """Hiển thị phí thành viên và mức giảm giá.
 
     Hạng A: 200.000 đồng/năm, giảm 25%.
-    Hạng B: 100.000 đồng/năm, giảm 10%.
 
     Args:
         Không có.
@@ -10,7 +8,8 @@ def gioi_thieu_hang_the():
     Returns:
         None: Chỉ hiển thị thông tin.
     """
-    pass
+    print("Hạng A: 200.000 đồng/năm, giảm 25%")
+    print("Hạng B: 100.000 đồng/năm, giảm 10%")
 
 
 def chon_hang_the():
@@ -23,7 +22,11 @@ def chon_hang_the():
     Returns:
         str: "A" hoặc "B".
     """
-    pass
+    gioi_thieu_hang_the()
+    hang = input("Chọn hạng (A/B): ").upper()
+    while hang not in ("A", "B"):
+        hang = input("Chọn lại (A/B): ").upper()
+    return hang
 
 
 def tinh_tien_sau_giam(hang, tong_tien):
@@ -36,4 +39,17 @@ def tinh_tien_sau_giam(hang, tong_tien):
     Returns:
         int: Số tiền phải trả, làm tròn đến đồng.
     """
-    pass
+    if hang == "A":
+        ty_le = 0.25
+    else:
+        ty_le = 0.10
+    return round(tong_tien * (1 - ty_le))
+
+
+if __name__ == "__main__":
+    hang = chon_hang_the()
+    tong_tien = int(input("Tổng hóa đơn (đồng): "))
+    if tong_tien < 0:
+        print("Hóa đơn không hợp lệ.")
+    else:
+        print("Phải trả:", tinh_tien_sau_giam(hang, tong_tien))
